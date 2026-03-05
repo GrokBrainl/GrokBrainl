@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrokBrain — $GBRAIN</title>
+    <style>
+        /* ===== GLOBAL ===== */
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: #e6e6e6;
+            background: radial-gradient(circle at top, #111428, #050509);
+            overflow-x: hidden;
+        }
+
+        /* ===== NEON GRID BACKGROUND ===== */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                linear-gradient(#141428 1px, transparent 1px),
+                linear-gradient(90deg, #141428 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.25;
+            transform: perspective(600px) rotateX(65deg) translateY(150px);
+            transform-origin: top;
+        }
+
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: radial-gradient(circle at top, rgba(0,255,255,0.25), transparent 60%);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            padding: 70px 20px 40px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 58px;
+            margin-bottom: 10px;
+            color: #ffdd33;
+            text-shadow: 0 0 15px #ffdd33, 0 0 30px #ff8800;
+            animation: title-glitch 2.5s infinite;
+        }
+
+        @keyframes title-glitch {
+            0%, 100% { transform: translate(0,0); text-shadow: 0 0 15px #ffdd33, 0 0 30px #ff8800; }
+            10% { transform: translate(-2px,1px); text-shadow: -2px 0 #00eaff, 2px 0 #ff00ff; }
+            11% { transform: translate(2px,-1px); text-shadow: 2px 0 #00eaff, -2px 0 #ff00ff; }
+            12% { transform: translate(0,0); }
+            40% { transform: translate(1px,-1px); }
+            41% { transform: translate(-1px,1px); }
+            42% { transform: translate(0,0); }
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        /* ===== HERO IMAGE + SCAN EFFECT ===== */
+        .hero-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        .hero-img {
+            max-width: 380px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px #00eaff, 0 0 45px rgba(0,234,255,0.5);
+            display: block;
+        }
+
+        .scan-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 18%;
+            background: linear-gradient(to bottom,
+                rgba(0,255,180,0) 0%,
+                rgba(0,255,180,0.4) 50%,
+                rgba(0,255,180,0) 100%);
+            mix-blend-mode: screen;
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: -20%; }
+            100% { top: 110%; }
+        }
+
+        /* ===== BUTTONS (PULSE) ===== */
+        .btns {
+            margin-top: 35px;
+        }
+
+        .btns a {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 30px;
+            background: #1a1a2e;
+            color: #ffdd33;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            border: 2px solid #ffdd33;
+            box-shadow: 0 0 12px #ffdd33;
+            transition: 0.2s;
+            animation: pulse 1.8s infinite;
+        }
+
+        .btns a:nth-child(2) { animation-delay: 0.2s; }
+        .btns a:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 12px #ffdd33; }
+            50% { transform: scale(1.06); box-shadow: 0 0 22px #ffdd33; }
+        }
+
+        .btns a:hover {
+            background: #ffdd33;
+            color: #000;
+            box-shadow: 0 0 26px #ffdd33;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 50px 20px;
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #ffdd33;
+            text-shadow: 0 0 12px #ffdd33;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #05050a;
+            margin-top: 40px;
+            color: #777;
+        }
+
+        /* ===== ANIMATED CANDLES ===== */
+        .candles {
+            position: absolute;
+            right: -80px;
+            top: 40px;
+            width: 120px;
+            height: 220px;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 0;
+            width: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to top, #00ff99, #00eaff);
+            animation: candle-move 3s linear infinite;
+        }
+
+        .candle.red {
+            background: linear-gradient(to top, #ff0044, #ff8800);
+        }
+
+        .candle:nth-child(1) { left: 10px; height: 40%; animation-delay: 0s; }
+        .candle:nth-child(2) { left: 30px; height: 70%; animation-delay: 0.4s; }
+        .candle:nth-child(3) { left: 55px; height: 55%; animation-delay: 0.8s; }
+        .candle:nth-child(4) { left: 80px; height: 85%; animation-delay: 1.2s; }
+        .candle:nth-child(5) { left: 100px; height: 45%; animation-delay: 1.6s; }
+
+        @keyframes candle-move {
+            0% { transform: translateY(10px) scaleY(0.9); opacity: 0.2; }
+            30% { opacity: 1; }
+            50% { transform: translateY(-10px) scaleY(1.05); }
+            100% { transform: translateY(10px) scaleY(0.9); opacity: 0.2; }
+        }
+
+        /* ===== 3D GLITCH WRAPPER FOR HERO BLOCK ===== */
+        .hero-block {
+            display: inline-block;
+            padding: 10px 18px 25px;
+            border-radius: 18px;
+            background: rgba(10,10,25,0.8);
+            box-shadow: 0 0 25px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-block::before,
+        .hero-block::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            mix-blend-mode: screen;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .hero-block::before {
+            border: 2px solid rgba(0,234,255,0.7);
+            transform: translate(2px,-2px);
+            animation: glitch-border 3s infinite;
+        }
+
+        .hero-block::after {
+            border: 2px solid rgba(255,0,255,0.6);
+            transform: translate(-2px,2px);
+            animation: glitch-border 3s infinite 0.15s;
+        }
+
+        @keyframes glitch-border {
+            0%, 90%, 100% { opacity: 0; }
+            10% { opacity: 1; transform: translate(2px,-2px); }
+            11% { transform: translate(-2px,2px); }
+            12% { transform: translate(0,0); }
+            50% { opacity: 0.3; }
+        }
+
+        @media (max-width: 768px) {
+            .candles { display: none; }
+            h1 { font-size: 42px; }
+            p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="grid-glow"></div>
+
+<header>
+    <div class="hero-block">
+        <h1>GrokBrain ($GBRAIN)</h1>
+        <p>🧠 GrokBrain is LIVE! The AI that knows everything… except when the market pumps.<br>
+           $GBRAIN on Solana ⚡ Neon chaos & memes.<br>
+           Growth is in the hands of the community — you decide the future. 🤯</p>
+
+        <div class="hero-wrapper">
+            <!-- Используй здесь оптимизированную картинку, например grokbrain-hero.png -->
+            <img class="hero-img" src="grokbrain-hero.png" alt="GrokBrain Meme">
+            <div class="scan-line"></div>
+        </div>
+
+        <div class="btns">
+            <a href="https://pump.fun/coin/6aRQmc2omHgLmAQf6SSoATi2rvdx1U2ihUYnCmfTpump">Buy on Pump.fun</a>
+            <a href="https://t.me/lGrokBrainl">Telegram</a>
+            <a href="https://x.com/GrokBrainl">X (Twitter)</a>
+        </div>
+    </div>
+</header>
+
+<section>
+    <div class="candles">
+        <div class="candle"></div>
+        <div class="candle red"></div>
+        <div class="candle"></div>
+        <div class="candle red"></div>
+        <div class="candle"></div>
+    </div>
+
+    <h2>About GrokBrain</h2>
+    <p>$GBRAIN is a chaotic AI‑themed memecoin built around the idea that even the smartest brain can’t predict market pumps.
+       Humor, irony, and pure Solana energy — that’s the essence of GrokBrain.</p>
+</section>
+
+<section>
+    <h2>Tokenomics</h2>
+    <p>• Total Supply: <b>1,000,000,000 $GBRAIN</b><br>
+       • Tax: <b>0% / 0%</b><br>
+       • Launch Type: <b>Fair‑launch bonding curve</b><br>
+       • Liquidity: <b>Auto‑locked by Pump.fun</b><br>
+       • Network: <b>Solana</b></p>
+</section>
+
+<section>
+    <h2>Roadmap</h2>
+    <p>• Phase 1 — Launch on Pump.fun & community formation<br>
+       • Phase 2 — Meme expansion & viral marketing<br>
+       • Phase 3 — DEX listings & ecosystem growth<br>
+       • Phase 4 — Merch, NFTs, and extended AI‑themed utilities</p>
+</section>
+
+<section>
+    <h2>FAQ</h2>
+    <p><b>How do I buy?</b><br>Use the Pump.fun button above.</p>
+    <p><b>Where is the community?</b><br>Join the Telegram channel.</p>
+    <p><b>Is there a roadmap?</b><br>Yes — see the section above.</p>
+</section>
+
+<footer>
+    © 2026 GrokBrain ($GBRAIN). All rights reserved.
+</footer>
+
+</body>
+</html>
